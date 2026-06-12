@@ -47,6 +47,11 @@ const Header = () => {
     window.location.href = REPORTS_URL;
   };
 
+  const goToReportsList = () => {
+    closeMenu();
+    navigate("/reportes");
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-soft">
       {/* Skip Navigation Link */}
@@ -102,6 +107,12 @@ const Header = () => {
                 {item.label}
               </button>
             ))}
+            <button
+              onClick={goToReportsList}
+              className="text-foreground hover:text-primary transition-colors font-medium"
+            >
+              Reportes
+            </button>
             <Button
               className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold shadow-md hover:shadow-lg transition-all duration-300"
               onClick={goToReportWizard}
@@ -149,6 +160,12 @@ const Header = () => {
                   {item.label}
                 </button>
               ))}
+              <button
+                onClick={goToReportsList}
+                className="text-left py-2 px-4 text-foreground hover:bg-muted rounded-lg transition-colors font-medium"
+              >
+                Reportes
+              </button>
               <Button
                 className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold shadow-md hover:shadow-lg transition-all duration-300 w-full"
                 onClick={goToReportWizard}
